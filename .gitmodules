@@ -25,3 +25,6 @@
 [submodule "examples/quanttide-infra-lab"]
 	path = examples/quanttide-infra-lab
 	url = https://github.com/quanttide/quanttide-infra-lab.git
+[submodule "apps/qtcloud-infra"]
+	path = apps/qtcloud-infra
+	url = https://github.com/quanttide/qtcloud-infra.git
