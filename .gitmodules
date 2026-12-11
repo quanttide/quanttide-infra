@@ -28,3 +28,6 @@
 [submodule "apps/qtcloud-infra"]
 	path = apps/qtcloud-infra
 	url = https://github.com/quanttide/qtcloud-infra.git
+[submodule "data/journal"]
+	path = data/journal
+	url = https://github.com/quanttide/quanttide-journal-of-infrastructure.git
