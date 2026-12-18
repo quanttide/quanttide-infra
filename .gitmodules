@@ -31,3 +31,6 @@
 [submodule "data/journal"]
 	path = data/journal
 	url = https://github.com/quanttide/quanttide-journal-of-infrastructure.git
+[submodule "packages/quanttide-terraform-toolkit"]
+	path = packages/quanttide-terraform-toolkit
+	url = https://github.com/quanttide/quanttide-terraform-toolkit.git
