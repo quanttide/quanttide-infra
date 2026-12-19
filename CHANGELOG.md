@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- 新增 data/profile/quanttide-tech/qtcloud-gitea.md、qtcloud-pi.md：记录预留实例默认值导致常驻成本、Agent Sandbox 服务沙箱按需化方案，并同步 infra-notes 与 app-deploy 的常驻/按需判据。
 - 新增 data/profile/quanttide-tech/nas.md（文件存储 NAS 引入规划）：沿用 quanttide-<env> 命名、一环境一个文件系统，首台 quanttide-prod——通用型-NFS、两可用区挂载点、FC 函数挂载；服务已开通，文件系统与两挂载点经 terraform 建成并回读验证，函数挂载待产品仓发布。
 - 新增算家云一键 CLI：登录、区域/节点/镜像查询、创建实例、开关机、开端口，`up`/`down` 两命令打通容器中心流程；代码在实验室仓 `quanttide-infra-lab`（`examples/quanttide-infra-lab` 入口），接口逆向自容器中心前端并实证。
 - 卡价同步为专业版节点实测价：4090 ¥1.98/卡时（西南A区）、5090 ¥2.92/卡时（西南E区），首页 1.24/2.68 标注为最低档起价；library 与档案四处成本账同步。
