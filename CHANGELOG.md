@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- qtcloud-infra provider 与 cli `0.2.0-alpha.1` 上线：网关路由多 `parameters`（声明的查询/请求头参数）、CDN 域名多 `certificate_expires_at` 与 `cname`、观测快照多采集元数据（`collected_at`／`collected_by`／`source`）、新增探测快照 `GET/PUT /probes`、`GET /drift` 多 `warnings`（`certificate_expiring` 60 天窗口与 `probe_unhealthy`，不塞进四态漂移）
+- 按 `scripts/bootstrap/seed_cloud_state.py` 登记 code／devops／infra 三个云的现网情况：82 条网关路由（code 24／devops 46／infra 12，带参数与发布状态）、6 条 CDN 域名（带证书到期与 CNAME）、9 条探测；`GET /drift` 归零、88 条变更回写 applied
+- 网关侧修一处配置坑：`ServiceTimeout` 单位是毫秒，原写 60＝60ms，数据一多 `/drift` 与整份 `PUT /observed` 一秒内收 `D504TO`；改 60000 后全绿，并补 `/qtcloud-infra/probes` 两条路由
 - qtcloud-infra 新增命令行端位 `src/cli`（`cli/v0.1.0-alpha.1`）：命令面只调 provider 现有接口——`whoami`／`routes [--service]`／`desired get|put`／`observed get|put`／`drift`／`changes list|report`；令牌沿用共享凭据文件，网关 504 自动重试，写侧是整份替换；配套 `release-cli.yml`（`cli/*` tag）。它是 `qtfounder infra` 下线后的宿位，但**不含本地订阅调度**
 - 新增 data/profile/quanttide-tech/qtcloud-gitea.md、qtcloud-pi.md：记录预留实例默认值导致常驻成本、Agent Sandbox 服务沙箱按需化方案，并同步 infra-notes 与 app-deploy 的常驻/按需判据；qtcloud-pi 迁 FC 按量函数与旧资源清理已完成并回填验证。
 - 新增 data/profile/quanttide-tech/nas.md（文件存储 NAS 引入规划）：沿用 quanttide-<env> 命名、一环境一个文件系统，首台 quanttide-prod——通用型-NFS、两可用区挂载点、FC 函数挂载；服务已开通，文件系统与两挂载点经 terraform 建成并回读验证，函数挂载待产品仓发布。
