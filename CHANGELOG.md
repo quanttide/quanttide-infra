@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- qtcloud-infra 新增命令行端位 `src/cli`（`cli/v0.1.0-alpha.1`）：命令面只调 provider 现有接口——`whoami`／`routes [--service]`／`desired get|put`／`observed get|put`／`drift`／`changes list|report`；令牌沿用共享凭据文件，网关 504 自动重试，写侧是整份替换；配套 `release-cli.yml`（`cli/*` tag）。它是 `qtfounder infra` 下线后的宿位，但**不含本地订阅调度**
 - 新增 data/profile/quanttide-tech/qtcloud-gitea.md、qtcloud-pi.md：记录预留实例默认值导致常驻成本、Agent Sandbox 服务沙箱按需化方案，并同步 infra-notes 与 app-deploy 的常驻/按需判据；qtcloud-pi 迁 FC 按量函数与旧资源清理已完成并回填验证。
 - 新增 data/profile/quanttide-tech/nas.md（文件存储 NAS 引入规划）：沿用 quanttide-<env> 命名、一环境一个文件系统，首台 quanttide-prod——通用型-NFS、两可用区挂载点、FC 函数挂载；服务已开通，文件系统与两挂载点经 terraform 建成并回读验证，函数挂载待产品仓发布。
 - 新增算家云一键 CLI：登录、区域/节点/镜像查询、创建实例、开关机、开端口，`up`/`down` 两命令打通容器中心流程；代码在实验室仓 `quanttide-infra-lab`（`examples/quanttide-infra-lab` 入口），接口逆向自容器中心前端并实证。
